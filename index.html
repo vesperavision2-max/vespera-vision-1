@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VESPERA VISION | Agence Artistique Franco-Coréenne</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Syne pour les titres -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        vespera: {
+                            dark: '#05040D',
+                            card: '#0D0B1E',
+                            border: 'rgba(255, 255, 255, 0.09)',
+                            purple: '#A855F7',
+                            cyan: '#38BDF8',
+                            pink: '#EC4899',
+                            gold: '#F59E0B',
+                            glow: '#C084FC'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 18s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #05040D;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        /* Effets Glassmorphism Prismatique */
+        .glass {
+            background: rgba(13, 11, 30, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+        .glass-hover:hover {
+            background: rgba(22, 18, 48, 0.85);
+            border-color: rgba(168, 85, 247, 0.45);
+            box-shadow: 0 0 35px rgba(168, 85, 247, 0.18), 0 0 15px rgba(56, 189, 248, 0.12);
+        }
+        /* Gradient Text Prismatique (Cristal Violet / Rose / Bleu / Or) */
+        .text-gradient {
+            background: linear-gradient(135deg, #FFFFFF 0%, #E879F9 35%, #38BDF8 70%, #FDE68A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-accent {
+            background: linear-gradient(90deg, #C084FC 0%, #EC4899 50%, #38BDF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .prism-border {
+            position: relative;
+        }
+        .prism-border::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, #38BDF8, #A855F7, #EC4899, #F59E0B);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        /* Transitions entre pages */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05040D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #28224A;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A855F7;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-fuchsia-500 selection:text-white min-h-screen flex flex-col relative">
+
+    <!-- Arrière-plan lumineux ambiant prismatique -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-[450px] h-[450px] bg-purple-600/20 rounded-full blur-[140px] animate-pulse-slow"></div>
+        <div class="absolute top-1/4 -right-40 w-[520px] h-[520px] bg-sky-500/15 rounded-full blur-[160px]"></div>
+        <div class="absolute bottom-10 left-1/4 w-[420px] h-[420px] bg-pink-600/15 rounded-full blur-[150px]"></div>
+        <div class="absolute -bottom-32 right-1/4 w-80 h-80 bg-amber-500/10 rounded-full blur-[130px]"></div>
+    </div>
+
+    <!-- Navigation Principale -->
+    <header class="sticky top-0 z-40 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Officiel Vespera Vision -->
+                <button onclick="navigateTo('accueil')" class="flex items-center gap-3.5 group focus:outline-none text-left">
+                    <div class="relative w-12 h-12 rounded-xl overflow-hidden prism-border shadow-lg shadow-purple-500/30 group-hover:scale-105 transition-transform bg-[#05040D] flex items-center justify-center">
+                        <img src="1000139490 (1).png" alt="Logo Officiel Vespera Vision" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <!-- Fallback SVG fidèle au triangle prismatique étoilé si image absente -->
+                        <svg style="display:none;" viewBox="0 0 100 100" class="w-10 h-10">
+                            <defs>
+                                <linearGradient id="prismGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38BDF8"/>
+                                    <stop offset="45%" stop-color="#A855F7"/>
+                                    <stop offset="75%" stop-color="#EC4899"/>
+                                    <stop offset="100%" stop-color="#F59E0B"/>
+                                </linearGradient>
+                            </defs>
+                            <ellipse cx="50" cy="52" rx="44" ry="16" transform="rotate(-18 50 52)" fill="none" stroke="url(#prismGradNav)" stroke-width="2" opacity="0.8"/>
+                            <polygon points="50,14 86,78 14,78" fill="none" stroke="url(#prismGradNav)" stroke-width="6" stroke-linejoin="round"/>
+                            <path d="M50 42 L52.5 51.5 L62 54 L52.5 56.5 L50 66 L47.5 56.5 L38 54 L47.5 51.5 Z" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-wider text-white block leading-none">VESPERA VISION</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-fuchsia-300 to-amber-200 font-semibold block mt-1">K-Pop Entertainment</span>
+                    </div>
+                </button>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-2">
+                    <button onclick="navigateTo('accueil')" data-nav="accueil" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-white bg-white/10">
+                        L'Agence
+                    </button>
+                    <button onclick="navigateTo('artistes')" data-nav="artistes" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">
+                        Artistes & Survivals
+                    </button>
+                    <button onclick="navigateTo('auditions')" data-nav="auditions" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">
+                        Auditions
+                    </button>
+                    <button onclick="navigateTo('carrieres')" data-nav="carrieres" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all">
+                        Recrutement Staff
+                    </button>
+                    <button onclick="openAdminPanel()" data-nav="admin" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-medium text-amber-300 hover:text-white hover:bg-amber-500/10 border border-amber-500/20 transition-all flex items-center gap-1.5" title="Espace Direction">
+                        <i class="fa-solid fa-crown text-xs"></i>
+                        <span>Direction</span>
+                    </button>
+                </nav>
+
+                <!-- CTA & Menu Mobile Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="navigateTo('auditions')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-purple-600 via-fuchsia-600 to-sky-500 hover:opacity-95 text-white shadow-lg shadow-purple-600/30 transition-all hover:scale-[1.02] active:scale-95">
+                        <span>Auditionner</span>
+                        <i class="fa-solid fa-sparkles text-xs"></i>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-3 rounded-xl glass text-slate-200 hover:text-white focus:outline-none" aria-label="Menu">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+            <button onclick="navigateTo('accueil'); toggleMobileMenu()" data-nav="accueil" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-base font-medium text-white bg-white/10 flex items-center justify-between">
+                <span><i class="fa-solid fa-building mr-3 text-purple-400"></i>L'Agence & Renseignements</span>
+            </button>
+            <button onclick="navigateTo('artistes'); toggleMobileMenu()" data-nav="artistes" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 flex items-center justify-between">
+                <span><i class="fa-solid fa-star mr-3 text-purple-400"></i>Artistes, Pré-débuts & Survivals</span>
+            </button>
+            <button onclick="navigateTo('auditions'); toggleMobileMenu()" data-nav="auditions" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 flex items-center justify-between">
+                <span><i class="fa-solid fa-microphone-lines mr-3 text-purple-400"></i>Auditions Artistes</span>
+            </button>
+            <button onclick="navigateTo('carrieres'); toggleMobileMenu()" data-nav="carrieres" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 flex items-center justify-between">
+                <span><i class="fa-solid fa-briefcase mr-3 text-purple-400"></i>Recrutement Personnel</span>
+            </button>
+            <button onclick="openAdminPanel(); toggleMobileMenu()" data-nav="admin" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-base font-medium text-amber-300 hover:bg-amber-500/10 flex items-center justify-between">
+                <span><i class="fa-solid fa-crown mr-3 text-amber-400"></i>Espace Direction (Admin)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenu Principal (SPA) -->
+    <main class="flex-grow relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- =========================================================
+             PAGE 1 : ACCUEIL / À PROPOS DE L'AGENCE & RENSEIGNEMENTS
+        ========================================================== -->
+        <section id="page-accueil" class="page-section active space-y-16 sm:space-y-24">
+            <!-- Hero Section avec Emblème Prismatique Officiel -->
+            <div class="relative rounded-3xl glass prism-border p-8 sm:p-12 lg:p-16 overflow-hidden">
+                <div class="absolute top-0 right-0 w-2/3 h-full bg-gradient-to-l from-purple-600/15 via-pink-500/10 to-transparent pointer-events-none"></div>
+                <div class="grid lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div id="hero-badge-text" class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-purple-500/15 border border-fuchsia-400/30 text-fuchsia-200 text-xs font-semibold tracking-wider uppercase">
+                            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                            Phase de Lancement • Axe France – Corée du Sud
+                        </div>
+                        <h1 id="hero-title-text" class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-gradient">
+                            L'éclat de la K-Pop fusionné à l'audace artistique française.
+                        </h1>
+                        <p id="hero-desc-text" class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            <strong class="text-white">Vespera Vision K-Pop Entertainment</strong> est une nouvelle maison de production artistique franco-coréenne. Nous bâtissons un pont inédit entre la rigueur d'entraînement de Séoul et la créativité culturelle française.
+                        </p>
+                        <div class="p-4 rounded-2xl bg-white/[0.04] border border-sky-400/25 flex items-start gap-3.5">
+                            <i class="fa-solid fa-compass text-sky-400 text-lg mt-0.5"></i>
+                            <p id="hero-location-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                <strong class="text-white">Implantation en cours :</strong> Le siège physique et les studios principaux de Vespera Vision sont actuellement en phase de sélection (projet d'axe <span class="text-sky-300 font-medium">France – Corée du Sud</span>). L'annonce officielle de notre adresse sera révélée prochainement.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="navigateTo('artistes')" class="px-6 py-3.5 rounded-xl font-semibold bg-white text-vespera-dark hover:bg-purple-100 transition-all flex items-center gap-2 shadow-lg">
+                                <span>Artistes, Pré-débuts & Survivals</span>
+                                <i class="fa-solid fa-star text-fuchsia-600"></i>
+                            </button>
+                            <button onclick="navigateTo('auditions')" class="px-6 py-3.5 rounded-xl font-semibold bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white shadow-lg shadow-pink-600/20 transition-all flex items-center gap-2">
+                                <span>Auditions Digitales</span>
+                                <i class="fa-solid fa-microphone-lines"></i>
+                            </button>
+                            <a href="#contact-agence" class="px-5 py-3.5 rounded-xl font-medium text-sky-300 hover:text-white transition-colors flex items-center gap-2">
+                                <span>Renseignements</span>
+                                <i class="fa-solid fa-arrow-down text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Visuel Logo Officiel avec Halo Prismatique -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80 animate-float">
+                            <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-sky-500/30 via-fuchsia-500/30 to-amber-400/30 blur-2xl"></div>
+                            <div class="relative w-full h-full rounded-3xl overflow-hidden prism-border shadow-2xl bg-[#05040D] flex items-center justify-center">
+                                <img src="1000139490 (1).png" alt="Vespera Vision K-Pop Entertainment Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <!-- Fallback SVG haute précision si le fichier local n'est pas chargé -->
+                                <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-[radial-gradient(circle_at_center,#1e1442_0%,#05040D_100%)]">
+                                    <svg viewBox="0 0 200 160" class="w-44 h-36">
+                                        <defs>
+                                            <linearGradient id="crystalHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#38BDF8"/>
+                                                <stop offset="40%" stop-color="#A855F7"/>
+                                                <stop offset="75%" stop-color="#EC4899"/>
+                                                <stop offset="100%" stop-color="#F59E0B"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <ellipse cx="100" cy="85" rx="88" ry="26" transform="rotate(-16 100 85)" fill="none" stroke="url(#crystalHero)" stroke-width="2.5" opacity="0.85"/>
+                                        <ellipse cx="100" cy="85" rx="82" ry="22" transform="rotate(14 100 85)" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.6"/>
+                                        <polygon points="100,18 168,132 32,132" fill="none" stroke="url(#crystalHero)" stroke-width="10" stroke-linejoin="round"/>
+                                        <polygon points="100,32 154,124 46,124" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+                                        <path d="M100 68 L104 86 L122 90 L104 94 L100 112 L96 94 L78 90 L96 86 Z" fill="#FFFFFF"/>
+                                    </svg>
+                                    <span class="font-display font-extrabold text-xl tracking-widest text-gradient mt-2">VESPERA VISION</span>
+                                    <span class="text-[9px] tracking-[0.28em] text-slate-300 uppercase mt-1">K-Pop Entertainment</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chiffres & Statut de l'Agence -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="glass glass-hover rounded-2xl p-6 text-center transition-all">
+                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-gradient-accent">FR ↔ KR</div>
+                    <div class="text-sm font-medium text-white mt-1.5">Identité Hybride</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Culture française & standards K-Pop</div>
+                </div>
+                <div class="glass glass-hover rounded-2xl p-6 text-center transition-all">
+                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-gradient-accent">À Venir</div>
+                    <div class="text-sm font-medium text-white mt-1.5">Siège & Studios</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Lieu officiel bientôt dévoilé</div>
+                </div>
+                <div class="glass glass-hover rounded-2xl p-6 text-center transition-all">
+                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-gradient-accent">100%</div>
+                    <div class="text-sm font-medium text-white mt-1.5">Auditions Ouvertes</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Pré-sélection digitale mondiale</div>
+                </div>
+                <div class="glass glass-hover rounded-2xl p-6 text-center transition-all">
+                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-gradient-accent">360°</div>
+                    <div class="text-sm font-medium text-white mt-1.5">Formation Complète</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Chant, Danse, Rap & Langues</div>
+                </div>
+            </div>
+
+            <!-- Nos Piliers & Identité -->
+            <div class="space-y-8">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Notre Vision Artistique</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">Trois facettes comme le prisme de notre emblème pour révéler les talents de demain.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass glass-hover rounded-2xl p-7 space-y-4 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">Excellence Technique</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Méthodologie d'entraînement inspirée des meilleures agences coréennes : précision chorégraphique, puissance vocale et endurance scénique.
+                        </p>
+                    </div>
+                    <div class="glass glass-hover rounded-2xl p-7 space-y-4 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400 text-xl">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">Esthétique Avant-Gardiste</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Une signature visuelle prismatique mêlant l'élégance artistique française, des concepts narratifs forts et des productions sonores innovantes.
+                        </p>
+                    </div>
+                    <div class="glass glass-hover rounded-2xl p-7 space-y-4 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-sky-400 text-xl">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">Éthique & Transparence</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Respect absolu de l'équilibre scolaire, accompagnement bienveillant de chaque trainee et contrats clairs conformes aux normes européennes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire de Renseignements / Contact -->
+            <div id="contact-agence" class="glass prism-border rounded-3xl p-6 sm:p-10 lg:p-12">
+                <div class="grid lg:grid-cols-5 gap-10 items-start">
+                    <div class="lg:col-span-2 space-y-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-fuchsia-400">Informations & Presse</span>
+                        <h2 class="font-display text-3xl font-bold text-white">Besoin d'un renseignement ?</h2>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Vous souhaitez en savoir plus sur notre projet d'implantation, le futur programme Trainee, les partenariats ou le fonctionnement de Vespera Vision ? Écrivez-nous directement.
+                        </p>
+                        <div class="space-y-4 pt-2 text-sm text-slate-300">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-location-crosshairs text-sky-400 mt-1"></i>
+                                <div>
+                                    <strong class="text-white block">Localisation de l'Agence</strong>
+                                    <span id="contact-location-text">En cours de sélection (Axe France – Corée du Sud). Annonce officielle prochaine.</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-globe text-purple-400 mt-1"></i>
+                                <div>
+                                    <strong class="text-white block">Activité Actuelle</strong>
+                                    <span>Phase de lancement, scouting digital et pré-sélection des talents & du staff.</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <i class="fa-solid fa-envelope text-pink-400"></i>
+                                    <a href="mailto:VesperaVision2@gmail.com" class="text-white hover:text-fuchsia-300 transition-colors truncate font-medium">VesperaVision2@gmail.com</a>
+                                </div>
+                                <button type="button" onclick="copyEmail('VesperaVision2@gmail.com')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-purple-600 text-xs text-white font-medium transition-colors shrink-0">
+                                    Copier
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleFormSubmit(event, 'Renseignement')" class="lg:col-span-3 space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Nom complet *</label>
+                                <input type="text" name="nom" required placeholder="Camille Laurent" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Adresse e-mail *</label>
+                                <input type="email" name="email" required placeholder="camille@exemple.fr" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Sujet de votre demande *</label>
+                            <select name="sujet" required class="w-full px-4 py-3 rounded-xl bg-[#0D0B1E] border border-white/10 text-white focus:outline-none focus:border-purple-500 transition-colors">
+                                <option value="info-implantation">Renseignements sur la future localisation de l'agence</option>
+                                <option value="info-trainee">Informations programme Trainee / Parents</option>
+                                <option value="presse">Demande Presse / Média / Collaboration</option>
+                                <option value="partenariat">Partenariat Investisseur / Immobilier / Studio</option>
+                                <option value="autre">Autre question générale</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Votre message *</label>
+                            <textarea name="message" rows="4" required placeholder="Bonjour l'équipe Vespera Vision, je souhaiterais avoir plus d'informations sur..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors"></textarea>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold bg-gradient-to-r from-purple-600 via-fuchsia-600 to-sky-500 hover:opacity-95 text-white shadow-lg shadow-purple-600/25 transition-all">
+                            Envoyer ma demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 2 : ARTISTES, PRÉ-DÉBUTS, FIERTÉS & SURVIVALS
+        ========================================================== -->
+        <section id="page-artistes" class="page-section space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-fuchsia-400">Roster, Projets & Fiertés</span>
+                    <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-gradient">Nos Fiertés, Pré-débuts & Survivals</h1>
+                    <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+                        Explorez les projets artistiques en développement chez Vespera Vision : nos premiers groupes signatures, nos unités pré-débuts et notre concept d'émission survival franco-coréenne.
+                    </p>
+                </div>
+
+                <!-- Filtres Interactifs -->
+                <div class="flex flex-wrap gap-2" id="artist-filters">
+                    <button onclick="filterArtists('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md shadow-purple-600/30 transition-all">
+                        Tous (<span id="count-all-artists">6</span>)
+                    </button>
+                    <button onclick="filterArtists('debut')" data-filter="debut" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all">
+                        Artistes & Fiertés
+                    </button>
+                    <button onclick="filterArtists('predebut')" data-filter="predebut" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all">
+                        Pré-début / Trainees
+                    </button>
+                    <button onclick="filterArtists('survival')" data-filter="survival" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all">
+                        Survival Shows
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille dynamique des Artistes / Survivals -->
+            <div id="artists-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Injecté via JavaScript -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 3 : AUDITIONS ARTISTES (100% EN LIGNE / DIGITAL)
+        ========================================================== -->
+        <section id="page-auditions" class="page-section space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-widest">
+                    Global Digital Audition • Ouvert à Tous
+                </span>
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-gradient">Révélez votre lumière chez Vespera Vision</h1>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    En attendant l'ouverture officielle de nos studios physiques, nos auditions se déroulent <strong class="text-white">100% en ligne</strong>. Postulez depuis chez vous, où que vous soyez en France, en Corée ou à l'international.
+                </p>
+            </div>
+
+            <!-- 4 Catégories d'audition -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="glass glass-hover rounded-2xl p-6 space-y-3 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Chant (Vocal)</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">1 couplet + 1 refrain a cappella ou sur bande instrumentale (FR, KR ou EN). Timbre, émotion et justesse évalués.</p>
+                </div>
+                <div class="glass glass-hover rounded-2xl p-6 space-y-3 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-compact-disc"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Rap & Flow</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">16 mesures minimum. Écriture personnelle fortement appréciée en français, anglais ou coréen.</p>
+                </div>
+                <div class="glass glass-hover rounded-2xl p-6 space-y-3 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Danse & Performance</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Chorégraphie libre ou cover K-Pop/Urbain (1 min 30 max). Précision, énergie et présence caméra.</p>
+                </div>
+                <div class="glass glass-hover rounded-2xl p-6 space-y-3 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Visuel & Charisme</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Présentation face caméra (30s) + démonstration d'un talent artistique libre ou posing éditorial.</p>
+                </div>
+            </div>
+
+            <!-- Étapes & Formulaire d'Audition -->
+            <div class="grid lg:grid-cols-5 gap-8">
+                <!-- Processus d'audition -->
+                <div class="lg:col-span-2 glass rounded-3xl p-6 sm:p-8 space-y-6">
+                    <h2 class="font-display text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-fuchsia-400"></i>
+                        <span>Déroulement des Auditions</span>
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-white/5 border border-emerald-400/25 space-y-1">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-white">Étape 1 : Audition Vidéo En Ligne</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300">Ouvert</span>
+                            </div>
+                            <p class="text-xs text-slate-400">Envoi de votre vidéo via le formulaire. Évaluation par notre comité artistique sous 14 jours.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-purple-400/20 space-y-1">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-white">Étape 2 : Entretien & Live Visio</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/20 text-purple-300">Sur sélection</span>
+                            </div>
+                            <p class="text-xs text-slate-400">Échange en visioconférence avec nos coachs vocaux et chorégraphes + test en direct.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-sky-400/20 space-y-1">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-white">Étape 3 : Auditions Physiques</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300">Lieu à venir</span>
+                            </div>
+                            <p class="text-xs text-slate-400">Les dates et villes d'auditions présentielles seront annoncées dès l'officialisation du siège de l'agence.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-purple-950/35 border border-fuchsia-500/25 text-xs text-purple-200 leading-relaxed">
+                        <i class="fa-solid fa-shield-halved mr-1.5 text-fuchsia-400"></i>
+                        <strong>Candidats mineurs (13-17 ans) :</strong> L'autorisation d'un parent ou tuteur légal est requise dès l'étape 2 de sélection. Aucune maîtrise du coréen n'est exigée pour postuler.
+                    </div>
+                </div>
+
+                <!-- Formulaire de candidature artiste -->
+                <div class="lg:col-span-3 glass prism-border rounded-3xl p-6 sm:p-8">
+                    <h2 class="font-display text-2xl font-bold text-white mb-6">Inscription Audition 100% Digitale</h2>
+                    <form onsubmit="handleFormSubmit(event, 'Audition Artiste')" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Nom & Prénom (ou Nom de scène) *</label>
+                                <input type="text" name="nom" required placeholder="Ex: Sora / Léa Moreau" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Âge (13 à 26 ans) *</label>
+                                <input type="number" name="age" min="13" max="28" required placeholder="18" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">E-mail de contact *</label>
+                                <input type="email" name="email" required placeholder="talent@exemple.fr" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Format d'audition *</label>
+                                <select name="format" required class="w-full px-4 py-3 rounded-xl bg-[#0D0B1E] border border-white/10 text-white focus:outline-none focus:border-purple-500">
+                                    <option value="online-video">Audition En Ligne (Vidéo Démo immédiate)</option>
+                                    <option value="online-waitlist-physique">En Ligne + Pré-inscription Audition Physique (lieu à venir)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Spécialité Principale *</label>
+                                <select name="specialite" required class="w-full px-4 py-3 rounded-xl bg-[#0D0B1E] border border-white/10 text-white focus:outline-none focus:border-purple-500">
+                                    <option value="Chant (Vocal)">Chant (Vocal)</option>
+                                    <option value="Danse & Performance">Danse & Performance</option>
+                                    <option value="Rap & Écriture">Rap & Écriture</option>
+                                    <option value="All-Rounder (Chant + Danse)">All-Rounder (Chant + Danse)</option>
+                                    <option value="Visuel & Charisme">Visuel & Charisme</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Pays de résidence & Langues</label>
+                                <input type="text" name="langues" placeholder="France • Français, Anglais, Notions KR" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Lien Vidéo Démo (YouTube non répertorié, Google Drive, TikTok) *</label>
+                            <input type="url" name="lien_video" required placeholder="https://youtu.be/..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Présentez-vous en quelques lignes</label>
+                            <textarea name="presentation" rows="3" placeholder="Votre parcours artistique, vos inspirations K-Pop / françaises, votre motivation..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl font-bold bg-gradient-to-r from-purple-600 via-fuchsia-600 to-sky-500 hover:opacity-95 text-white shadow-lg shadow-purple-600/30 transition-all">
+                            Envoyer ma candidature d'audition
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 4 : RECRUTEMENT & CARRIÈRES (EMBAUCHE PERSONNEL)
+        ========================================================== -->
+        <section id="page-carrieres" class="page-section space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Carrières & Équipe Fondatrice</span>
+                    <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-gradient">Construisez l'agence avec nous</h1>
+                    <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+                        Nous recrutons les talents de l'ombre qui façonneront Vespera Vision. Postes ouverts en télétravail / hybride durant la phase de lancement, avant installation au futur siège (France ou Corée du Sud, lieu à confirmer).
+                    </p>
+                </div>
+
+                <!-- Filtres par Pôle Métier -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterJobs('all')" data-jobfilter="all" class="job-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-sky-500 text-white transition-all">
+                        Tous les pôles (<span id="count-all-jobs">6</span>)
+                    </button>
+                    <button onclick="filterJobs('Création & Musique')" data-jobfilter="Création & Musique" class="job-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all">
+                        Création & Musique
+                    </button>
+                    <button onclick="filterJobs('Management & Production')" data-jobfilter="Management & Production" class="job-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all">
+                        Management & Production
+                    </button>
+                    <button onclick="filterJobs('Digital & Communication')" data-jobfilter="Digital & Communication" class="job-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all">
+                        Digital & Communication
+                    </button>
+                </div>
+            </div>
+
+            <!-- Liste des offres d'emploi -->
+            <div id="jobs-grid" class="grid md:grid-cols-2 gap-6">
+                <!-- Injecté via JavaScript -->
+            </div>
+
+            <!-- Formulaire de Candidature Personnel -->
+            <div id="staff-apply-section" class="glass prism-border rounded-3xl p-6 sm:p-10">
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <div class="text-center space-y-2">
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Postuler au sein du Staff Vespera Vision</h2>
+                        <p class="text-slate-400 text-sm">Sélectionnez un poste ci-dessus pour le pré-remplir automatiquement ou envoyez une candidature spontanée.</p>
+                    </div>
+
+                    <form onsubmit="handleFormSubmit(event, 'Candidature Personnel')" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Nom & Prénom *</label>
+                                <input type="text" name="nom" required placeholder="Sébastien Park" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">E-mail professionnel *</label>
+                                <input type="email" name="email" required placeholder="sebastien.park@exemple.fr" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Poste visé *</label>
+                                <select id="job-select-input" name="poste" required class="w-full px-4 py-3 rounded-xl bg-[#0D0B1E] border border-white/10 text-white focus:outline-none focus:border-sky-400">
+                                    <option value="Candidature Spontanée">Candidature Spontanée</option>
+                                    <option value="Directeur(trice) Vocal(e)">Directeur(trice) Vocal(e)</option>
+                                    <option value="Chorégraphe & Performance Director">Chorégraphe & Performance Director</option>
+                                    <option value="Producteur Musical & Beatmaker">Producteur Musical & Beatmaker</option>
+                                    <option value="Manager Trainees & Artistes">Manager Trainees & Artistes</option>
+                                    <option value="Community Manager Franco-Coréen">Community Manager Franco-Coréen</option>
+                                    <option value="Styliste & Directeur(trice) Artistique">Styliste & Directeur(trice) Artistique</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Lien Portfolio / LinkedIn / CV en ligne *</label>
+                                <input type="url" name="portfolio" required placeholder="https://linkedin.com/in/..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Motivation, mobilité (France / Corée) & expérience *</label>
+                            <textarea name="motivation" rows="4" required placeholder="Présentez votre parcours, vos compétences et votre disponibilité en télétravail / future mobilité..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl font-bold bg-gradient-to-r from-sky-500 via-purple-600 to-pink-600 hover:opacity-95 text-white shadow-lg shadow-purple-600/25 transition-all">
+                            Envoyer mon dossier de recrutement
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 5 : ESPACE DIRECTION (ADMIN EN DIRECT POUR LES FONDATRICES)
+        ========================================================== -->
+        <section id="page-admin" class="page-section space-y-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass prism-border rounded-3xl p-6 sm:p-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-crown"></i> Mode Co-Fondatrices Actif
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white">Studio de Gestion Vespera Vision</h1>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">Toutes vos modifications sont sauvegardées en temps réel et visibles instantanément par les visiteurs du site.</p>
+                </div>
+                <button onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-red-500/20 hover:text-red-300 text-slate-300 text-xs font-semibold transition-all self-start sm:self-center">
+                    <i class="fa-solid fa-lock mr-1.5"></i> Verrouiller l'espace
+                </button>
+            </div>
+
+            <!-- Onglets de gestion -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="switchAdminTab('artists')" data-admintab="artists" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                    <i class="fa-solid fa-star mr-1.5"></i> Artistes, Pré-débuts & Survivals
+                </button>
+                <button onclick="switchAdminTab('jobs')" data-admintab="jobs" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-briefcase mr-1.5"></i> Offres d'Emploi Staff
+                </button>
+                <button onclick="switchAdminTab('agency')" data-admintab="agency" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-building mr-1.5"></i> Infos & Siège de l'Agence
+                </button>
+                <button onclick="switchAdminTab('inbox')" data-admintab="inbox" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-inbox mr-1.5"></i> Candidatures & Messages (<span id="inbox-count">0</span>)
+                </button>
+            </div>
+
+            <!-- ONGLET 1 : GÉRER ARTISTES & SURVIVALS -->
+            <div id="admin-tab-artists" class="admin-tab-content space-y-8">
+                <div class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+                    <h2 id="admin-artist-form-title" class="font-display text-xl font-bold text-white">Ajouter un Artiste, Pré-début ou Survival</h2>
+                    <form id="admin-artist-form" onsubmit="saveAdminArtist(event)" class="space-y-4">
+                        <input type="hidden" id="edit-artist-id" value="">
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Nom du groupe / projet *</label>
+                                <input type="text" id="art-name" required placeholder="Ex: ASTRA (아스트라)" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Catégorie *</label>
+                                <select id="art-category" required class="w-full px-4 py-2.5 rounded-xl bg-[#0D0B1E] border border-white/10 text-white text-sm">
+                                    <option value="debut">Artistes & Fiertés</option>
+                                    <option value="predebut">Pré-début / Trainees</option>
+                                    <option value="survival">Survival Show</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Badge affiché *</label>
+                                <input type="text" id="art-label" required placeholder="Ex: Fierté • Girl Group" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Membres / Effectif *</label>
+                                <input type="text" id="art-members" required placeholder="Ex: 5 Membres Franco-Coréens" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Statut / Date clé *</label>
+                                <input type="text" id="art-debut" required placeholder="Ex: Début prévu Automne 2026" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Couleur de la carte</label>
+                                <select id="art-gradient" class="w-full px-4 py-2.5 rounded-xl bg-[#0D0B1E] border border-white/10 text-white text-sm">
+                                    <option value="from-purple-700 via-fuchsia-800 to-sky-900">Prisme Violet & Bleu</option>
+                                    <option value="from-indigo-900 via-purple-900 to-pink-900">Nuit Indigo & Magenta</option>
+                                    <option value="from-fuchsia-800 via-amber-700/70 to-purple-950">Rose & Or Solaire</option>
+                                    <option value="from-sky-800 via-purple-900 to-slate-950">Cristal Cyan & Violet</option>
+                                    <option value="from-purple-800 via-pink-700 to-amber-600/80">Flamme Survival</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Description courte (sur la carte) *</label>
+                            <textarea id="art-short" rows="2" required placeholder="Résumé accrocheur visible sur la grille..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"></textarea>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Biographie complète (dans la fenêtre détails) *</label>
+                                <textarea id="art-bio" rows="3" required placeholder="Histoire du projet, concept musical..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Actualité & Prochaines étapes *</label>
+                                <textarea id="art-news" rows="3" required placeholder="Ex: Auditions ouvertes pour compléter la lineup..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"></textarea>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button type="submit" class="px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm shadow-lg">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Publier sur le site
+                            </button>
+                            <button type="button" onclick="resetAdminArtistForm()" class="px-5 py-3 rounded-xl font-medium glass text-slate-300 hover:text-white text-sm">
+                                Annuler / Nouveau
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Liste actuelle des artistes modifiables -->
+                <div class="space-y-3">
+                    <h3 class="font-display text-lg font-bold text-white">Projets actuellement en ligne (Modifier ou Supprimer)</h3>
+                    <div id="admin-artists-list" class="grid sm:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- ONGLET 2 : GÉRER LES OFFRES D'EMPLOI -->
+            <div id="admin-tab-jobs" class="admin-tab-content hidden space-y-8">
+                <div class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+                    <h2 id="admin-job-form-title" class="font-display text-xl font-bold text-white">Ajouter / Modifier une Offre d'Emploi Staff</h2>
+                    <form onsubmit="saveAdminJob(event)" class="space-y-4">
+                        <input type="hidden" id="edit-job-id" value="">
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Intitulé du poste *</label>
+                                <input type="text" id="job-title" required placeholder="Ex: Ingénieur du Son" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Pôle métier *</label>
+                                <select id="job-pole" required class="w-full px-4 py-2.5 rounded-xl bg-[#0D0B1E] border border-white/10 text-white text-sm">
+                                    <option value="Création & Musique">Création & Musique</option>
+                                    <option value="Management & Production">Management & Production</option>
+                                    <option value="Digital & Communication">Digital & Communication</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Type de contrat *</label>
+                                <input type="text" id="job-type" required placeholder="Ex: Freelance / CDI" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Lieu / Modalité *</label>
+                            <input type="text" id="job-location" required value="Télétravail / Hybride — Futur siège France ou Corée du Sud (lieu à confirmer)" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Missions principales *</label>
+                            <textarea id="job-desc" rows="2" required placeholder="Décrivez ce que la personne fera chez Vespera Vision..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"></textarea>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button type="submit" class="px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-sky-500 to-purple-600 text-white text-sm shadow-lg">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Enregistrer l'offre
+                            </button>
+                            <button type="button" onclick="resetAdminJobForm()" class="px-5 py-3 rounded-xl font-medium glass text-slate-300 hover:text-white text-sm">
+                                Annuler / Nouveau
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="font-display text-lg font-bold text-white">Offres actuellement publiées</h3>
+                    <div id="admin-jobs-list" class="grid sm:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- ONGLET 3 : MODIFIER LES INFOS DE L'AGENCE -->
+            <div id="admin-tab-agency" class="admin-tab-content hidden">
+                <div class="glass rounded-3xl p-6 sm:p-8 space-y-5 max-w-3xl">
+                    <h2 class="font-display text-xl font-bold text-white">Modifier les informations de l'agence en direct</h2>
+                    <p class="text-xs text-slate-400">Dès que vous aurez choisi la ville de l'agence ou que vous voudrez changer votre slogan, modifiez-le ici.</p>
+                    <form onsubmit="saveAgencySettings(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Bandeau d'actualité en haut de page</label>
+                            <input type="text" id="cfg-badge" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Grand Titre (Accueil)</label>
+                            <input type="text" id="cfg-title" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Texte de présentation de l'agence</label>
+                            <textarea id="cfg-desc" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Statut / Adresse du Siège & des Studios</label>
+                            <textarea id="cfg-location" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-purple-600 to-sky-500 text-white text-sm shadow-lg">
+                            Mettre à jour la page d'accueil
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ONGLET 4 : BOÎTE DE RÉCEPTION DES CANDIDATURES & MESSAGES -->
+            <div id="admin-tab-inbox" class="admin-tab-content hidden space-y-4">
+                <div class="glass rounded-3xl p-6 sm:p-8 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display text-xl font-bold text-white">Candidatures Auditions, Staff & Renseignements reçus</h2>
+                        <span class="text-xs text-slate-400">Synchronisé en temps réel</span>
+                    </div>
+                    <div id="admin-inbox-list" class="space-y-3">
+                        <p class="text-sm text-slate-400">Aucune candidature enregistrée pour le moment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 glass mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg overflow-hidden prism-border bg-[#05040D] flex items-center justify-center">
+                    <img src="1000139490 (1).png" alt="Logo VV" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span style="display:none;" class="font-display font-bold text-white text-xs">VV</span>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-white tracking-wider block leading-none">VESPERA VISION</span>
+                    <span class="text-[10px] text-slate-400 uppercase tracking-widest">K-Pop Entertainment</span>
+                </div>
+            </div>
+            <p class="text-xs text-slate-400 text-center">
+                © 2026 Vespera Vision K-Pop Entertainment • Contact : <a href="mailto:VesperaVision2@gmail.com" class="text-slate-300 hover:text-white underline decoration-purple-500/50">VesperaVision2@gmail.com</a>
+            </p>
+            <div class="flex items-center gap-4 text-slate-400">
+                <button onclick="showToast('Instagram officiel @vesperavision_ent')" class="hover:text-fuchsia-400 transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram text-lg"></i></button>
+                <button onclick="showToast('YouTube officiel Vespera Vision Entertainment')" class="hover:text-sky-400 transition-colors" aria-label="YouTube"><i class="fa-brands fa-youtube text-lg"></i></button>
+                <button onclick="showToast('TikTok officiel @vesperavision_ent')" class="hover:text-purple-400 transition-colors" aria-label="TikTok"><i class="fa-brands fa-tiktok text-lg"></i></button>
+                <button onclick="openAdminPanel()" class="text-xs text-slate-500 hover:text-amber-300 transition-colors ml-2" title="Accès Direction"><i class="fa-solid fa-lock"></i></button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODALE CONNEXION DIRECTION (CODE PIN FONDATRICES)
+    ========================================================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass prism-border rounded-3xl max-w-md w-full p-7 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white">Accès Direction</h3>
+                        <p class="text-xs text-slate-400">Réservé aux co-fondatrices</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Code d'accès secret</label>
+                    <input type="password" id="admin-pin-input" required placeholder="Entrez le mot de passe direction..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl font-bold bg-gradient-to-r from-amber-500 via-purple-600 to-pink-600 text-white shadow-lg">
+                    Ouvrir le Studio de Gestion
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODALE DÉTAILS ARTISTE / SURVIVAL
+    ========================================================== -->
+    <div id="artist-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass border border-purple-500/30 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-[fadeIn_0.25s_ease-out]">
+            <div id="modal-banner" class="h-44 sm:h-52 relative flex items-end p-6 sm:p-8 bg-gradient-to-br from-purple-900 to-indigo-950">
+                <button onclick="closeArtistModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div>
+                    <span id="modal-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-white backdrop-blur-md"></span>
+                    <h2 id="modal-title" class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2"></h2>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap gap-3 text-xs text-slate-300" id="modal-meta"></div>
+                <p id="modal-bio" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-purple-400">Actualité & Prochaines Étapes</h4>
+                    <p id="modal-news" class="text-sm text-white"></p>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button onclick="closeArtistModal()" class="px-5 py-2.5 rounded-xl text-sm font-medium glass hover:bg-white/10 text-white">Fermer</button>
+                    <button onclick="closeArtistModal(); navigateTo('auditions')" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-purple-600 hover:bg-purple-500 text-white">Rejoindre l'agence</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODALE CONFIRMATION DE FORMULAIRE (Remplace alert())
+    ========================================================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass border border-emerald-500/30 rounded-3xl max-w-md w-full p-7 text-center space-y-5 shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 id="confirm-title" class="font-display text-2xl font-bold text-white">Dossier transmis !</h3>
+                <p id="confirm-message" class="text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+            <button onclick="closeConfirmModal()" class="w-full py-3 rounded-xl font-semibold bg-white text-vespera-dark hover:bg-slate-200 transition-colors">
+                Parfait, merci !
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification discret -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden glass border border-purple-500/40 px-5 py-3 rounded-xl text-sm text-white shadow-xl items-center gap-3">
+        <i class="fa-solid fa-circle-info text-purple-400"></i>
+        <span id="toast-text"></span>
+    </div>
+
+    <!-- =========================================================
+         LOGIQUE JAVASCRIPT & SYNCHRONISATION CLOUD EN TEMPS RÉEL
+    ========================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Données par défaut (utilisées à la toute première ouverture avant personnalisation)
+        const defaultRosterData = [
+            {
+                id: 'lumiere',
+                name: 'LUMIÈRE (루미에르)',
+                category: 'debut',
+                categoryLabel: 'Fierté • Girl Group Signature',
+                members: '5 Membres (Axe France – Corée)',
+                debutDate: 'Projet Phare • 1er Mini-Album',
+                gradient: 'from-purple-700 via-fuchsia-800 to-sky-900',
+                icon: 'fa-crown',
+                shortDesc: 'Le girl group emblématique de Vespera Vision, alliant élégance électro-pop française et performances chorégraphiques K-Pop.',
+                fullBio: 'Composé de cinq artistes franco-coréennes trilingues, LUMIÈRE incarne l’identité prismatique du label. Leur univers musical fusionne les synthétiseurs de la French Touch avec les productions pop de Séoul.',
+                news: 'Préparation de leur premier showcase digital international et révélation prochaine du concept album "PRISM".'
+            },
+            {
+                id: 'noctis',
+                name: 'NOCTIS (녹티스)',
+                category: 'debut',
+                categoryLabel: 'Fierté • Boy Group Conceptuel',
+                members: '6 Membres (Franco-Coréens)',
+                debutDate: 'Projet Phare • Performance Unit',
+                gradient: 'from-indigo-900 via-purple-900 to-pink-900',
+                icon: 'fa-bolt',
+                shortDesc: 'Une esthétique sombre et futuriste portée par des chorégraphies millimétrées et des textes bilingues percutants.',
+                fullBio: 'NOCTIS repousse les frontières du hip-hop mélodique et de la performance scénique. Les membres participent activement à l’écriture et à la composition de leurs titres.',
+                news: 'Sortie prochaine de leur performance vidéo "ECLIPSE" filmée en plan-séquence.'
+            },
+            {
+                id: 'solaris',
+                name: 'SOLARIS',
+                category: 'debut',
+                categoryLabel: 'Fierté • Artiste Solo R&B/Pop',
+                members: 'Soliste : Sora Laurent',
+                debutDate: '1ère Soliste du Label',
+                gradient: 'from-fuchsia-800 via-amber-700/70 to-purple-950',
+                icon: 'fa-gem',
+                shortDesc: 'Auteure-compositrice-interprète franco-coréenne à la signature vocale cristalline, mêlant chanson française moderne et R&B coréen.',
+                fullBio: 'Première soliste révélée par Vespera Vision, Solaris séduit par son timbre aérien et son univers visuel inspiré de la haute couture.',
+                news: 'Son titre de lancement "Cristal de Minuit" cumule déjà un fort engouement sur les réseaux franco-coréens.'
+            },
+            {
+                id: 'prism-unit',
+                name: 'UNITÉ PRISM-01',
+                category: 'predebut',
+                categoryLabel: 'Pré-Début • Unité Révélée',
+                members: '4 Trainees Élite',
+                debutDate: 'En phase de pré-début',
+                gradient: 'from-sky-800 via-purple-900 to-slate-950',
+                icon: 'fa-hourglass-half',
+                shortDesc: 'Notre unité mixte en préparation intensive. Suivez leurs covers vocaux, danses et vlogs d’entraînement chaque semaine.',
+                fullBio: 'Sélectionnés parmi les premiers talents repérés par le label, ces quatre trainees préparent leur premier single digital de pré-début avant l’ouverture officielle de nos futurs studios physiques.',
+                news: 'Diffusion hebdomadaire de la série documentaire "Road to Vespera" sur nos réseaux officiels.'
+            },
+            {
+                id: 'etoile-next',
+                name: 'ÉTOILE NEXT : THE PRISM',
+                category: 'survival',
+                categoryLabel: 'Survival Show • Projet Officiel',
+                members: '24 Candidats • 7 Places Finales',
+                debutDate: 'Sélection des candidats ouverte',
+                gradient: 'from-purple-800 via-pink-700 to-amber-600/80',
+                icon: 'fa-tv',
+                shortDesc: 'Le survival show franco-coréen de Vespera Vision ! 24 talents issus de nos auditions digitales s’affrontent pour former le futur groupe.',
+                fullBio: 'Conçu comme une compétition bienveillante et exigeante, ÉTOILE NEXT : THE PRISM mettra en lumière les candidats retenus lors de nos auditions en ligne à travers des missions de chant, rap, danse et création de concept.',
+                news: 'Les candidats qui postulent aux auditions digitales actuelles peuvent être directement sélectionnés pour intégrer le casting !'
+            },
+            {
+                id: 'trainees-gen1',
+                name: 'VESPERA TRAINEES GEN-1',
+                category: 'predebut',
+                categoryLabel: 'Pré-Début • Académie Digitale',
+                members: 'Promotion Fondatrice',
+                debutDate: 'Recrutement en cours',
+                gradient: 'from-slate-900 via-indigo-950 to-fuchsia-950',
+                icon: 'fa-seedling',
+                shortDesc: 'La première génération d’apprentis artistes accompagnée à distance en coaching vocal, danse et langue coréenne avant l’ouverture du siège.',
+                fullBio: 'En attendant l’inauguration physique de l’agence, nos trainees Gen-1 bénéficient d’un suivi personnalisé par des professionnels de l’industrie musicale française et coréenne.',
+                news: 'Places encore disponibles via notre formulaire d’audition digitale.'
+            }
+        ];
+
+        const defaultJobsData = [
+            {
+                id: 'job-vocal',
+                title: 'Directeur(trice) Vocal(e)',
+                pole: 'Création & Musique',
+                location: 'Télétravail / Hybride — Futur siège France ou Corée du Sud (lieu à confirmer)',
+                type: 'Contrat / Mission',
+                desc: 'Coaching vocal individuel et collectif des trainees, préparation aux enregistrements studio et harmonisation bilingue FR/KR.'
+            },
+            {
+                id: 'job-choreo',
+                title: 'Chorégraphe & Performance Director',
+                pole: 'Création & Musique',
+                location: 'Télétravail / Hybride — Futur siège France ou Corée du Sud (lieu à confirmer)',
+                type: 'Contrat / Mission',
+                desc: 'Création des chorégraphies signatures de nos artistes et évaluation vidéo des candidats lors des auditions.'
+            },
+            {
+                id: 'job-prod',
+                title: 'Producteur Musical & Beatmaker',
+                pole: 'Création & Musique',
+                location: 'Télétravail / Hybride — Futur siège France ou Corée du Sud (lieu à confirmer)',
+                type: 'Freelance / CDI à terme',
+                desc: 'Composition de titres K-Pop hybrides intégrant des sonorités pop/électro françaises. Maîtrise DAW et sound design moderne.'
+            },
+            {
+                id: 'job-manager',
+                title: 'Manager Trainees & Artistes',
+                pole: 'Management & Production',
+                location: 'Télétravail / Hybride — Futur siège France ou Corée du Sud (lieu à confirmer)',
+                type: 'Temps plein / Hybride',
+                desc: 'Suivi pédagogique et humain des trainees, coordination des plannings de répétition et liaison avec les familles.'
+            },
+            {
+                id: 'job-cm',
+                title: 'Community Manager Franco-Coréen',
+                pole: 'Digital & Communication',
+                location: 'Télétravail / Hybride — Futur siège France ou Corée du Sud (lieu à confirmer)',
+                type: 'Télétravail / Hybride',
+                desc: 'Animation des réseaux TikTok, Instagram et YouTube en français, anglais et coréen. Création de contenus viraux autour de l’agence.'
+            },
+            {
+                id: 'job-stylist',
+                title: 'Styliste & Directeur(trice) Artistique',
+                pole: 'Digital & Communication',
+                location: 'Télétravail / Hybride — Futur siège France ou Corée du Sud (lieu à confirmer)',
+                type: 'Projet / Hybride',
+                desc: 'Conception de l’identité visuelle prismatique des projets, moodboards, tenues scéniques et direction photo/vidéo.'
+            }
+        ];
+
+        const defaultAgencyConfig = {
+            badge: 'Phase de Lancement • Axe France – Corée du Sud',
+            title: "L'éclat de la K-Pop fusionné à l'audace artistique française.",
+            desc: "Vespera Vision K-Pop Entertainment est une nouvelle maison de production artistique franco-coréenne. Nous bâtissons un pont inédit entre la rigueur d'entraînement de Séoul et la créativité culturelle française.",
+            location: "Implantation en cours : Le siège physique et les studios principaux de Vespera Vision sont actuellement en phase de sélection (projet d'axe France – Corée du Sud). L'annonce officielle de notre adresse sera révélée prochainement."
+        };
+
+        // État en mémoire synchronisé avec le cloud
+        let rosterData = [...defaultRosterData];
+        let jobsData = [...defaultJobsData];
+        let agencyConfig = { ...defaultAgencyConfig };
+        let submissionsData = [];
+        let currentArtistFilter = 'all';
+        let currentJobFilter = 'all';
+        let isAdminAuthenticated = false;
+
+        // Initialisation Cloud (Firebase Firestore)
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'vespera-vision-app';
+
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    renderAllViews();
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if (!user) return;
+                    subscribeToCloudData();
+                });
+            } catch (err) {
+                console.error("Erreur initialisation cloud:", err);
+                renderAllViews();
+            }
+        }
+
+        function subscribeToCloudData() {
+            if (!db || !currentUser) return;
+
+            // 1. Écoute des Artistes / Survivals
+            const artistsCol = collection(db, 'artifacts', appId, 'public', 'data', 'vespera_artists');
+            onSnapshot(artistsCol, async (snapshot) => {
+                if (snapshot.empty) {
+                    // Initialiser la base avec les artistes par défaut au premier lancement
+                    for (const item of defaultRosterData) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vespera_artists', item.id), item);
+                    }
+                } else {
+                    rosterData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderArtists(currentArtistFilter);
+                    renderAdminArtists();
+                }
+            }, (err) => console.error("Erreur lecture artistes:", err));
+
+            // 2. Écoute des Offres d'Emploi
+            const jobsCol = collection(db, 'artifacts', appId, 'public', 'data', 'vespera_jobs');
+            onSnapshot(jobsCol, async (snapshot) => {
+                if (snapshot.empty) {
+                    for (const job of defaultJobsData) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vespera_jobs', job.id), job);
+                    }
+                } else {
+                    jobsData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderJobs(currentJobFilter);
+                    renderAdminJobs();
+                    updateJobDropdown();
+                }
+            }, (err) => console.error("Erreur lecture offres:", err));
+
+            // 3. Écoute de la Configuration de l'Agence
+            const configDoc = doc(db, 'artifacts', appId, 'public', 'data', 'vespera_settings', 'main');
+            onSnapshot(configDoc, async (snap) => {
+                if (!snap.exists()) {
+                    await setDoc(configDoc, defaultAgencyConfig);
+                } else {
+                    agencyConfig = { ...defaultAgencyConfig, ...snap.data() };
+                    applyAgencyConfig();
+                }
+            }, (err) => console.error("Erreur lecture config:", err));
+
+            // 4. Écoute des Candidatures & Messages reçus
+            const inboxCol = collection(db, 'artifacts', appId, 'public', 'data', 'vespera_submissions');
+            onSnapshot(inboxCol, (snapshot) => {
+                submissionsData = snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAdminInbox();
+            }, (err) => console.error("Erreur lecture messages:", err));
+        }
+
+        function applyAgencyConfig() {
+            const badgeEl = document.getElementById('hero-badge-text');
+            const titleEl = document.getElementById('hero-title-text');
+            const descEl = document.getElementById('hero-desc-text');
+            const locEl = document.getElementById('hero-location-text');
+            const contactLocEl = document.getElementById('contact-location-text');
+
+            if (badgeEl) badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span> ${agencyConfig.badge}`;
+            if (titleEl) titleEl.textContent = agencyConfig.title;
+            if (descEl) descEl.textContent = agencyConfig.desc;
+            if (locEl) locEl.textContent = agencyConfig.location;
+            if (contactLocEl) contactLocEl.textContent = agencyConfig.location;
+
+            // Pré-remplir le formulaire admin
+            const cfgBadge = document.getElementById('cfg-badge');
+            const cfgTitle = document.getElementById('cfg-title');
+            const cfgDesc = document.getElementById('cfg-desc');
+            const cfgLoc = document.getElementById('cfg-location');
+            if (cfgBadge) cfgBadge.value = agencyConfig.badge;
+            if (cfgTitle) cfgTitle.value = agencyConfig.title;
+            if (cfgDesc) cfgDesc.value = agencyConfig.desc;
+            if (cfgLoc) cfgLoc.value = agencyConfig.location;
+        }
+
+        function renderAllViews() {
+            renderArtists(currentArtistFilter);
+            renderJobs(currentJobFilter);
+            renderAdminArtists();
+            renderAdminJobs();
+            applyAgencyConfig();
+        }
+
+        // Navigation SPA entre les pages
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'nav-btn px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-white bg-white/10';
+                } else if (btn.dataset.nav === 'admin') {
+                    btn.className = 'nav-btn px-3.5 py-2.5 rounded-xl text-sm font-medium text-amber-300 hover:text-white hover:bg-amber-500/10 border border-amber-500/20 transition-all flex items-center gap-1.5';
+                } else {
+                    btn.className = 'nav-btn px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all';
+                }
+            });
+
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-base font-medium text-white bg-white/10 flex items-center justify-between';
+                } else {
+                    btn.className = 'nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 flex items-center justify-between';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Ouverture / Fermeture du menu mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu) return;
+            menu.classList.toggle('hidden');
+            if (icon) {
+                if (menu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                }
+            }
+        }
+
+        // Rendu des cartes Artistes, Pré-débuts & Survivals
+        function renderArtists(filterCategory = 'all') {
+            currentArtistFilter = filterCategory;
+            const countEl = document.getElementById('count-all-artists');
+            if (countEl) countEl.textContent = rosterData.length;
+
+            const grid = document.getElementById('artists-grid');
+            if (!grid) return;
+            const filtered = filterCategory === 'all'
+                ? rosterData
+                : rosterData.filter(item => item.category === filterCategory);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="glass glass-hover rounded-3xl overflow-hidden flex flex-col justify-between transition-all group">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br ${item.gradient || 'from-purple-700 via-fuchsia-800 to-sky-900'} p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute -right-6 -bottom-6 text-white/10 text-8xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid ${item.icon || 'fa-star'}"></i>
+                            </div>
+                            <span class="self-start px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-black/40 text-white backdrop-blur-md border border-white/15">
+                                ${item.categoryLabel}
+                            </span>
+                            <h3 class="font-display text-2xl font-extrabold text-white relative z-10">${item.name}</h3>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex flex-wrap gap-2 text-xs text-purple-300 font-medium">
+                                <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-400/20">${item.members}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/20 text-sky-300">${item.debutDate}</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed">${item.shortDesc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openArtistModal('${item.id}')" class="w-full py-3 rounded-xl text-xs font-semibold bg-white/10 hover:bg-gradient-to-r hover:from-purple-600 hover:to-pink-600 text-white transition-all flex items-center justify-center gap-2">
+                            <span>Découvrir le profil complet</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterArtists(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md shadow-purple-600/30 transition-all';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all';
+                }
+            });
+            renderArtists(category);
+        }
+
+        // Rendu des Offres d'Emploi Staff
+        function renderJobs(poleFilter = 'all') {
+            currentJobFilter = poleFilter;
+            const countEl = document.getElementById('count-all-jobs');
+            if (countEl) countEl.textContent = jobsData.length;
+
+            const grid = document.getElementById('jobs-grid');
+            if (!grid) return;
+            const filtered = poleFilter === 'all' ? jobsData : jobsData.filter(j => j.pole === poleFilter);
+
+            grid.innerHTML = filtered.map(job => `
+                <div class="glass glass-hover rounded-2xl p-6 flex flex-col justify-between gap-4 transition-all">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-400">${job.pole}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-400/20">${job.type}</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">${job.title}</h3>
+                        <div class="text-xs text-purple-200 bg-white/[0.04] px-3 py-2 rounded-xl border border-white/10 flex items-start gap-2">
+                            <i class="fa-solid fa-location-dot text-sky-400 mt-0.5"></i>
+                            <span>${job.location}</span>
+                        </div>
+                        <p class="text-sm text-slate-400 leading-relaxed">${job.desc}</p>
+                    </div>
+                    <div class="pt-2">
+                        <button onclick="selectJobToApply('${job.title.replace(/'/g, "\\'")}')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-gradient-to-r hover:from-purple-600 hover:to-sky-500 text-white transition-all flex items-center justify-center gap-2">
+                            <span>Postuler à ce poste</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateJobDropdown() {
+            const select = document.getElementById('job-select-input');
+            if (!select) return;
+            select.innerHTML = `<option value="Candidature Spontanée">Candidature Spontanée</option>` +
+                jobsData.map(j => `<option value="${j.title}">${j.title}</option>`).join('');
+        }
+
+        function filterJobs(pole) {
+            document.querySelectorAll('.job-filter-btn').forEach(btn => {
+                if (btn.dataset.jobfilter === pole) {
+                    btn.className = 'job-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-sky-500 text-white transition-all';
+                } else {
+                    btn.className = 'job-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all';
+                }
+            });
+            renderJobs(pole);
+        }
+
+        function selectJobToApply(jobTitle) {
+            const select = document.getElementById('job-select-input');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === jobTitle || select.options[i].value.includes(jobTitle.split('(')[0].trim())) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById('staff-apply-section').scrollIntoView({ behavior: 'smooth' });
+            showToast('Poste sélectionné dans le formulaire ci-dessous');
+        }
+
+        // Gestionnaire universel des soumissions de formulaires (sauvegarde dans le Cloud)
+        async function handleFormSubmit(event, formType) {
+            event.preventDefault();
+            const form = event.target;
+            const refCode = 'VV-' + Math.floor(100000 + Math.random() * 900000);
+            const formData = new FormData(form);
+            const payload = {
+                refCode,
+                type: formType,
+                createdAt: Date.now(),
+                dateStr: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+            };
+            formData.forEach((val, key) => { payload[key] = val; });
+
+            try {
+                if (db && currentUser) {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'vespera_submissions'), payload);
+                }
+            } catch (err) {
+                console.error("Erreur sauvegarde candidature:", err);
+            }
+
+            let message = '';
+            if (formType === 'Renseignement') {
+                message = `Votre demande de renseignements a bien été enregistrée sous la référence ${refCode}. L'équipe Vespera Vision vous répondra par e-mail sous 48h ouvrées.`;
+            } else if (formType === 'Audition Artiste') {
+                message = `Félicitations ! Votre candidature d'audition digitale (Réf. ${refCode}) a été transmise aux co-fondatrices de Vespera Vision. Vous recevrez un retour par e-mail sous 14 jours.`;
+            } else {
+                message = `Votre dossier de candidature pour rejoindre le staff Vespera Vision (Réf. ${refCode}) a bien été enregistré dans l'espace direction.`;
+            }
+
+            if (form) form.reset();
+            const titleEl = document.getElementById('confirm-title');
+            const msgEl = document.getElementById('confirm-message');
+            const modalEl = document.getElementById('confirm-modal');
+
+            if (titleEl) titleEl.textContent = 'Envoi confirmé !';
+            if (msgEl) msgEl.textContent = message;
+            if (modalEl) {
+                modalEl.classList.remove('hidden');
+                modalEl.classList.add('flex');
+            }
+        }
+
+        function closeConfirmModal() {
+            const modalEl = document.getElementById('confirm-modal');
+            if (modalEl) {
+                modalEl.classList.add('hidden');
+                modalEl.classList.remove('flex');
+            }
+        }
+
+        // =========================================================
+        // FONCTIONS ESPACE DIRECTION (ADMIN)
+        // =========================================================
+        function openAdminPanel() {
+            if (isAdminAuthenticated) {
+                navigateTo('admin');
+                renderAdminArtists();
+                renderAdminJobs();
+                renderAdminInbox();
+            } else {
+                const modal = document.getElementById('admin-login-modal');
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            }
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('admin-login-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function verifyAdminPin(event) {
+            event.preventDefault();
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === 'VESPERA2026') {
+                isAdminAuthenticated = true;
+                document.getElementById('admin-pin-input').value = '';
+                closeAdminLoginModal();
+                navigateTo('admin');
+                renderAdminArtists();
+                renderAdminJobs();
+                renderAdminInbox();
+                showToast('Bienvenue dans votre Studio de Gestion !');
+            } else {
+                showToast('Mot de passe incorrect. Accès refusé.');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            navigateTo('accueil');
+            showToast('Espace Direction verrouillé.');
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('admin-tab-' + tabName);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.dataset.admintab === tabName) {
+                    btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-purple-600 to-pink-600 text-white';
+                } else {
+                    btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white';
+                }
+            });
+        }
+
+        // CRUD Artistes & Survivals
+        async function saveAdminArtist(event) {
+            event.preventDefault();
+            const existingId = document.getElementById('edit-artist-id').value;
+            const id = existingId || ('art-' + Date.now());
+            const category = document.getElementById('art-category').value;
+            const iconMap = { debut: 'fa-crown', predebut: 'fa-hourglass-half', survival: 'fa-tv' };
+
+            const item = {
+                id,
+                name: document.getElementById('art-name').value.trim(),
+                category,
+                categoryLabel: document.getElementById('art-label').value.trim(),
+                members: document.getElementById('art-members').value.trim(),
+                debutDate: document.getElementById('art-debut').value.trim(),
+                gradient: document.getElementById('art-gradient').value,
+                icon: iconMap[category] || 'fa-star',
+                shortDesc: document.getElementById('art-short').value.trim(),
+                fullBio: document.getElementById('art-bio').value.trim(),
+                news: document.getElementById('art-news').value.trim()
+            };
+
+            if (db && currentUser) {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vespera_artists', id), item);
+            } else {
+                const idx = rosterData.findIndex(a => a.id === id);
+                if (idx >= 0) rosterData[idx] = item;
+                else rosterData.unshift(item);
+                renderArtists(currentArtistFilter);
+                renderAdminArtists();
+            }
+
+            resetAdminArtistForm();
+            showToast('Projet artistique publié en direct !');
+        }
+
+        function editAdminArtist(id) {
+            const item = rosterData.find(a => a.id === id);
+            if (!item) return;
+            document.getElementById('edit-artist-id').value = item.id;
+            document.getElementById('art-name').value = item.name;
+            document.getElementById('art-category').value = item.category;
+            document.getElementById('art-label').value = item.categoryLabel;
+            document.getElementById('art-members').value = item.members;
+            document.getElementById('art-debut').value = item.debutDate;
+            document.getElementById('art-gradient').value = item.gradient || 'from-purple-700 via-fuchsia-800 to-sky-900';
+            document.getElementById('art-short').value = item.shortDesc;
+            document.getElementById('art-bio').value = item.fullBio;
+            document.getElementById('art-news').value = item.news;
+            document.getElementById('admin-artist-form-title').textContent = 'Modifier : ' + item.name;
+            document.getElementById('admin-artist-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function deleteAdminArtist(id) {
+            if (db && currentUser) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vespera_artists', id));
+            } else {
+                rosterData = rosterData.filter(a => a.id !== id);
+                renderArtists(currentArtistFilter);
+                renderAdminArtists();
+            }
+            showToast('Projet supprimé du site.');
+        }
+
+        function resetAdminArtistForm() {
+            document.getElementById('admin-artist-form').reset();
+            document.getElementById('edit-artist-id').value = '';
+            document.getElementById('admin-artist-form-title').textContent = 'Ajouter un Artiste, Pré-début ou Survival';
+        }
+
+        function renderAdminArtists() {
+            const list = document.getElementById('admin-artists-list');
+            if (!list) return;
+            list.innerHTML = rosterData.map(item => `
+                <div class="glass rounded-2xl p-4 flex items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase text-fuchsia-400">${item.categoryLabel}</span>
+                        <h4 class="font-display font-bold text-white text-base">${item.name}</h4>
+                        <p class="text-xs text-slate-400">${item.members} • ${item.debutDate}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="editAdminArtist('${item.id}')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-purple-600 text-xs text-white transition-colors" title="Modifier">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button onclick="deleteAdminArtist('${item.id}')" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-600 text-xs text-red-300 hover:text-white transition-colors" title="Supprimer">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // CRUD Offres d'Emploi
+        async function saveAdminJob(event) {
+            event.preventDefault();
+            const existingId = document.getElementById('edit-job-id').value;
+            const id = existingId || ('job-' + Date.now());
+            const job = {
+                id,
+                title: document.getElementById('job-title').value.trim(),
+                pole: document.getElementById('job-pole').value,
+                type: document.getElementById('job-type').value.trim(),
+                location: document.getElementById('job-location').value.trim(),
+                desc: document.getElementById('job-desc').value.trim()
+            };
+
+            if (db && currentUser) {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vespera_jobs', id), job);
+            } else {
+                const idx = jobsData.findIndex(j => j.id === id);
+                if (idx >= 0) jobsData[idx] = job;
+                else jobsData.unshift(job);
+                renderJobs(currentJobFilter);
+                renderAdminJobs();
+                updateJobDropdown();
+            }
+            resetAdminJobForm();
+            showToast('Offre d’emploi mise à jour !');
+        }
+
+        function editAdminJob(id) {
+            const job = jobsData.find(j => j.id === id);
+            if (!job) return;
+            document.getElementById('edit-job-id').value = job.id;
+            document.getElementById('job-title').value = job.title;
+            document.getElementById('job-pole').value = job.pole;
+            document.getElementById('job-type').value = job.type;
+            document.getElementById('job-location').value = job.location;
+            document.getElementById('job-desc').value = job.desc;
+            document.getElementById('admin-job-form-title').textContent = 'Modifier : ' + job.title;
+        }
+
+        async function deleteAdminJob(id) {
+            if (db && currentUser) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vespera_jobs', id));
+            } else {
+                jobsData = jobsData.filter(j => j.id !== id);
+                renderJobs(currentJobFilter);
+                renderAdminJobs();
+                updateJobDropdown();
+            }
+            showToast('Offre supprimée.');
+        }
+
+        function resetAdminJobForm() {
+            document.getElementById('edit-job-id').value = '';
+            document.getElementById('job-title').value = '';
+            document.getElementById('job-type').value = '';
+            document.getElementById('job-desc').value = '';
+            document.getElementById('admin-job-form-title').textContent = 'Ajouter / Modifier une Offre d\'Emploi Staff';
+        }
+
+        function renderAdminJobs() {
+            const list = document.getElementById('admin-jobs-list');
+            if (!list) return;
+            list.innerHTML = jobsData.map(job => `
+                <div class="glass rounded-2xl p-4 flex items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase text-sky-400">${job.pole}</span>
+                        <h4 class="font-display font-bold text-white text-base">${job.title}</h4>
+                        <p class="text-xs text-slate-400">${job.type}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="editAdminJob('${job.id}')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-sky-600 text-xs text-white transition-colors">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button onclick="deleteAdminJob('${job.id}')" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-600 text-xs text-red-300 hover:text-white transition-colors">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Sauvegarde Infos Générales de l'Agence
+        async function saveAgencySettings(event) {
+            event.preventDefault();
+            const updated = {
+                badge: document.getElementById('cfg-badge').value.trim(),
+                title: document.getElementById('cfg-title').value.trim(),
+                desc: document.getElementById('cfg-desc').value.trim(),
+                location: document.getElementById('cfg-location').value.trim()
+            };
+            agencyConfig = updated;
+            applyAgencyConfig();
+
+            if (db && currentUser) {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vespera_settings', 'main'), updated);
+            }
+            showToast('Informations de l’agence mises à jour en ligne !');
+        }
+
+        // Affichage des candidatures reçues dans l'Inbox Admin
+        function renderAdminInbox() {
+            const countEl = document.getElementById('inbox-count');
+            if (countEl) countEl.textContent = submissionsData.length;
+
+            const list = document.getElementById('admin-inbox-list');
+            if (!list) return;
+            if (submissionsData.length === 0) {
+                list.innerHTML = `<p class="text-sm text-slate-400">Aucune candidature ou demande reçue pour le moment.</p>`;
+                return;
+            }
+            list.innerHTML = submissionsData.map(sub => `
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300">${sub.type} • ${sub.refCode}</span>
+                        <span class="text-xs text-slate-400">${sub.dateStr || ''}</span>
+                    </div>
+                    <div class="text-sm font-bold text-white">${sub.nom || 'Anonyme'} — <span class="font-normal text-sky-300">${sub.email || ''}</span></div>
+                    ${sub.specialite ? `<div class="text-xs text-fuchsia-300">Spécialité : ${sub.specialite} • Âge : ${sub.age || '?'} ans</div>` : ''}
+                    ${sub.poste ? `<div class="text-xs text-sky-300">Poste visé : ${sub.poste}</div>` : ''}
+                    ${sub.lien_video ? `<div class="text-xs"><a href="${sub.lien_video}" target="_blank" class="text-amber-300 underline">Voir la vidéo démo</a></div>` : ''}
+                    ${sub.portfolio ? `<div class="text-xs"><a href="${sub.portfolio}" target="_blank" class="text-amber-300 underline">Voir le CV / Portfolio</a></div>` : ''}
+                    <p class="text-xs text-slate-300 leading-relaxed">${sub.presentation || sub.motivation || sub.message || ''}</p>
+                </div>
+            `).join('');
+        }
+
+        // Modale détails Artiste / Survival
+        function openArtistModal(artistId) {
+            const item = rosterData.find(a => a.id === artistId);
+            if (!item) return;
+
+            const banner = document.getElementById('modal-banner');
+            if (banner) {
+                banner.className = `h-44 sm:h-52 relative flex items-end p-6 sm:p-8 bg-gradient-to-br ${item.gradient}`;
+            }
+            document.getElementById('modal-badge').textContent = item.categoryLabel;
+            document.getElementById('modal-title').textContent = item.name;
+            document.getElementById('modal-meta').innerHTML = `
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15"><i class="fa-solid fa-users mr-1.5 text-purple-300"></i>${item.members}</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15"><i class="fa-solid fa-sparkles mr-1.5 text-sky-300"></i>${item.debutDate}</span>
+            `;
+            document.getElementById('modal-bio').textContent = item.fullBio;
+            document.getElementById('modal-news').textContent = item.news;
+
+            const modal = document.getElementById('artist-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeArtistModal() {
+            const modal = document.getElementById('artist-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Notification Toast
+        let toastTimeout;
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            if (!toast || !toastText) return;
+            toastText.textContent = text;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // Copier l'adresse e-mail dans le presse-papiers
+        function copyEmail(email) {
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Adresse e-mail copiée : ' + email);
+        }
+
+        // Exposition explicite sur window pour tous les gestionnaires onclick HTML
+        window.navigateTo = navigateTo;
+        window.toggleMobileMenu = toggleMobileMenu;
+        window.filterArtists = filterArtists;
+        window.filterJobs = filterJobs;
+        window.selectJobToApply = selectJobToApply;
+        window.handleFormSubmit = handleFormSubmit;
+        window.closeConfirmModal = closeConfirmModal;
+        window.openArtistModal = openArtistModal;
+        window.closeArtistModal = closeArtistModal;
+        window.showToast = showToast;
+        window.copyEmail = copyEmail;
+        window.openAdminPanel = openAdminPanel;
+        window.closeAdminLoginModal = closeAdminLoginModal;
+        window.verifyAdminPin = verifyAdminPin;
+        window.logoutAdmin = logoutAdmin;
+        window.switchAdminTab = switchAdminTab;
+        window.saveAdminArtist = saveAdminArtist;
+        window.editAdminArtist = editAdminArtist;
+        window.deleteAdminArtist = deleteAdminArtist;
+        window.resetAdminArtistForm = resetAdminArtistForm;
+        window.saveAdminJob = saveAdminJob;
+        window.editAdminJob = editAdminJob;
+        window.deleteAdminJob = deleteAdminJob;
+        window.resetAdminJobForm = resetAdminJobForm;
+        window.saveAgencySettings = saveAgencySettings;
+
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAllViews();
+            initCloudSync();
+        });
+    </script>
+</body>
+</html>
